@@ -109,6 +109,37 @@ a { color: var(--accent-ink); }
 /* ---- intro ---- */
 .scope-note { font-size: 0.92rem; margin: 0 0 0.5rem; }
 
+.challenge-callout {
+  margin: 0 0 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+#app .challenge-callout a {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  color: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+#app .challenge-callout a:hover { text-decoration: underline; text-underline-offset: 0.2rem; }
+.challenge-shell { scroll-margin-top: 5rem; }
+#challenge.student-workspace {
+  --student-accent-ink: var(--on-accent);
+  --student-accent-hover: var(--accent-ink);
+  --student-border: var(--line);
+  --student-border-strong: var(--control-line);
+  --student-text: var(--ink);
+  --student-text-dim: var(--ink-soft);
+  --student-text-muted: var(--ink-soft);
+  --student-warning: var(--warn);
+  --student-warning-bg: var(--warn-bg);
+  --student-ok: var(--win);
+  --student-ok-bg: var(--win-bg);
+  --student-alarm: var(--alarm);
+  --student-alarm-bg: var(--alarm-bg);
+}
+
 /* Accent/tint/text mapped to this demo's theme vars: --ink (text), --ink-soft
  * (dim), --accent (tint), --line (border), --accent-ink (label, AA in both). */
 .cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 1.5rem;}
@@ -553,6 +584,25 @@ textarea { resize: vertical; }
   margin-top: 2rem;
 }
 .scripture-footer p { margin: 0; }
+
+/* The DOI-bearing list stays outside <main> so the lab's measurement audit
+ * never mistakes a DOI's decimal fraction for an exhibit measurement. */
+.reading-section {
+  max-width: 1040px;
+  margin: 1.25rem auto;
+  padding: clamp(0.9rem, 2.5vw, 1.5rem) clamp(0.75rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.reading-section h2 { margin: 0; border-bottom: 3px solid var(--accent); padding-bottom: 0.35rem; display: inline-block; }
+.reading-section > p { color: var(--ink-soft); }
+.reading-list { padding-left: 1.35rem; }
+.reading-list li { margin: 1rem 0; }
+.reading-refs { display: block; color: var(--accent-ink); font-weight: 700; }
+.reading-why { margin: 0.3rem 0 0; color: var(--ink-soft); font-size: 0.9rem; }
 
 /* The copy button's glyph and its click feedback, both drawn here. The DOM
    text stays "Copy output" so the accessible name never moves — see the note

@@ -139,7 +139,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // The whole lab is injected by JS into an empty <main>. Assert the structure
   // every scan relies on is really there, so no scan can pass over a shell.
   await expect(page.locator('#app .cl-hero-title')).toHaveText('Enigma Forge');
-  await expect(page.locator('#app > section.panel')).toHaveCount(8);
+  await expect(page.locator('#app > section.panel')).toHaveCount(9);
+  await expect(page.locator('#app > section.panel').last()).toHaveId('challenge');
   await expect(page.locator('.plug-key')).toHaveCount(26);
   await expect(page.locator('.flaw-cell')).toHaveCount(26);
   await expect(page.locator('.flaw-verdict')).toContainText('the diagonal is empty');

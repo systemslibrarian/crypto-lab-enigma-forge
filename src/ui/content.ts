@@ -45,7 +45,8 @@ export function buildComparisonPanel(): Panel {
     ]),
     el('p', { class: 'cmp-thesis' }, [
       '⚑ Large keyspaces are necessary, not sufficient. Structure that survives the keyspace — ',
-      'fixed points avoided, symmetry, predictable plaintext — is where ciphers actually fail.',
+      'no self-encryption, reciprocity, predictable plaintext and operating procedure — can make ',
+      'particular searches practical. Reciprocity and no self-encryption are separate properties here.',
     ]),
   ]);
   return { root, update: noop };

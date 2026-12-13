@@ -14,6 +14,7 @@ import { buildBreakPanel } from './ui/break-panel';
 import { buildControls } from './ui/controls';
 import { buildComparisonPanel, buildLimitsPanel, buildAppendixPanel } from './ui/content';
 import { scenarioFromHash, type Scenario } from './break/scenarios';
+import { readingSectionMarkup } from './reading';
 
 const state: AppState = createState();
 const app = document.getElementById('app');
@@ -68,15 +69,18 @@ const intro = el('header', { class: 'cl-hero' }, [
     el('h1', { class: 'cl-hero-title' }, ['Enigma Forge']),
     el('p', { class: 'cl-hero-sub' }, ['Enigma I · rotor · plugboard · reflector · crib + Bombe']),
     el('p', { class: 'cl-hero-desc' }, [
-      'Trace a keystroke through the live rotor, plugboard, and reflector wiring, then run a crib against a simulated Bombe to recover the daily key.',
+      'Trace a keystroke through the live rotor, plugboard, and reflector wiring, then test a crib against a bounded simulated-Bombe search for candidate settings.',
     ]),
   ]),
   el('aside', { class: 'cl-hero-why', 'aria-label': 'Why it matters' }, [
     el('span', { class: 'cl-hero-why-label' }, ['WHY IT MATTERS']),
     el('p', { class: 'cl-hero-why-text' }, [
-      'Enigma had a ~10^23 keyspace yet fell to hand-guessed cribs. Its reflector guaranteed no letter ever encrypts to itself — one structural flaw that let the Bombe reject wrong keys en masse. A huge keyspace is not strength.',
+      'Enigma’s theoretical keyspace did not remove exploitable structure or operator habits. Its fixed-point-free reflector made self-encryption impossible, giving crib searches a safe way to reject some wrong placements. A huge keyspace alone is not strength.',
     ]),
   ]),
+]);
+const challengeCallout = el('aside', { class: 'challenge-callout', 'aria-label': 'Challenge entry' }, [
+  el('a', { href: '#challenge' }, ['🎯 Challenge — write your own attack in Python and measure it →']),
 ]);
 const scopeNote = el('p', { class: 'scope-note muted' }, [
   'Scope: Enigma I (3-rotor Wehrmacht), reflectors B/C, rotors I–V. ',
@@ -86,10 +90,20 @@ const scopeNote = el('p', { class: 'scope-note muted' }, [
 const comparison = buildComparisonPanel();
 const limits = buildLimitsPanel();
 const appendix = buildAppendixPanel();
+const challengeShell = el('section', {
+  id: 'challenge',
+  class: 'panel challenge-shell',
+  'aria-labelledby': 'challenge-shell-title',
+  tabindex: '0',
+}, [
+  el('h2', { id: 'challenge-shell-title' }, ['Challenge']),
+  el('p', { class: 'challenge-loading' }, ['The shared Python workspace loads when you open this section.']),
+]);
 
 panels = [controls, machine, path, flaw, brk, comparison, limits, appendix];
 app.append(
   intro,
+  challengeCallout,
   scopeNote,
   controls.root,
   machine.root,
@@ -99,7 +113,33 @@ app.append(
   comparison.root, // thesis right after the break lands
   limits.root,
   appendix.root,
+  challengeShell,
 );
+
+const reading = document.getElementById('lecture-reading');
+if (!reading) throw new Error('#lecture-reading mount point not found');
+reading.innerHTML = readingSectionMarkup();
+
+let challengeMount: Promise<void> | undefined;
+function mountChallenge(): Promise<void> {
+  if (challengeMount) return challengeMount;
+  challengeMount = import('./student-challenge').then(({ mountEnigmaForgeChallenge }) => {
+    challengeShell.replaceChildren();
+    mountEnigmaForgeChallenge(challengeShell);
+  });
+  return challengeMount;
+}
+
+function routeChallengeHash(): void {
+  const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
+  if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
+    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
+  }
+}
+
+challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge(); });
+window.addEventListener('hashchange', routeChallengeHash);
 
 // A scenario in the URL hash reproduces a shared state on load.
 const shared = scenarioFromHash(location.hash);
@@ -108,3 +148,4 @@ if (shared) {
 }
 refresh();
 brk.rerender?.();
+routeChallengeHash();

@@ -1,0 +1,10 @@
+{
+  "rotor_order": ["I", "II", "III"],
+  "ring_settings": [0, 0, 0],
+  "reflector": "B",
+  "positions": [7, 2, 19],
+  "corpus_index": 0,
+  "plaintext": "WETTERBERICHTFUERDIENACHT",
+  "ciphertext": "PWBZPPTHHOHNAMBCWXPIXCDCF",
+  "crib": "WETTERBERICHTFUERD"
+}

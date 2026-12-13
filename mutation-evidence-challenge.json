@@ -1,0 +1,65 @@
+{
+  "recordedAt": "2026-12-13T16:07:36.838Z",
+  "baselinePassed": true,
+  "baselineArtifactSha256": "1f46c988c91f4bee68a45b0972ae320856de199e5cdbcbdfa3f482a5c6015f35",
+  "sourceSha256": "2937b4bbc6f614f6ae8d0c731ab023617fc1ac57c0ee32ecd507c446fdb94fc7",
+  "mutations": [
+    {
+      "name": "oracle confirmation omitted from win",
+      "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+      "mutantArtifactSha256": "2c38fd3c4bcac460e5a584a7b916255509e2795c1c8df73c6407f50ebfddb5fe",
+      "killed": true
+    },
+    {
+      "name": "full-cipher verification condition inverted",
+      "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+      "mutantArtifactSha256": "690fecf5ac855e8187124e0b6a01a311babb1b071a09afa7651ebfb84a395178",
+      "killed": true
+    },
+    {
+      "name": "wrong candidate marked exact",
+      "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+      "mutantArtifactSha256": "de91c1b51f9e165b9748cb5b027bc9768b4d45dd09338bf3caa4fded4000233f",
+      "killed": true
+    },
+    {
+      "name": "unconfirmed candidate marked confirmed",
+      "owner": "wins only for the exact positions confirmed by the authoritative oracle",
+      "mutantArtifactSha256": "39c2e059a26607122ff108f8a74cc0885d24d762c0a69e448f2a33860a673920",
+      "killed": true
+    },
+    {
+      "name": "right rotor ignored by exact comparison",
+      "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+      "mutantArtifactSha256": "ecec08ea2c46a713d7b3262dce0f25671d61e38face09362920443d2dbeb52b6",
+      "killed": true
+    },
+    {
+      "name": "second decrypt query allowed",
+      "owner": "enforces one decrypt call and ends the game on an over-budget query",
+      "mutantArtifactSha256": "fab49a8b7865115bfb9278d1574b6a56d39cc84b2a2fb53d7640e25d36819c3c",
+      "killed": true
+    },
+    {
+      "name": "four-byte result accepted",
+      "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+      "mutantArtifactSha256": "e8bd643e75883cf247160bbd0933fd7a413b4db18e739f8155ad7ed863c6cc8a",
+      "killed": true
+    },
+    {
+      "name": "position byte twenty-six accepted",
+      "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
+      "mutantArtifactSha256": "78de3460a83f45d8779c371acd3e538704e513823e04844148696398573225ac",
+      "killed": true
+    },
+    {
+      "name": "two-byte platform position accepted",
+      "owner": "rejects invalid platform samples before exposing an oracle",
+      "mutantArtifactSha256": "5b3f6b54755590821e6ece6005e429cadb975d3b1eda748fa892b79415e7e100",
+      "killed": true
+    }
+  ],
+  "restored": true,
+  "restoredArtifactSha256": "1f46c988c91f4bee68a45b0972ae320856de199e5cdbcbdfa3f482a5c6015f35",
+  "allKilled": true
+}

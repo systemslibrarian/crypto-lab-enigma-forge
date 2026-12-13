@@ -429,11 +429,12 @@ export function buildBreakPanel(
   const root = el('section', { class: 'panel break', 'aria-labelledby': 'break-h' }, [
     el('h2', { id: 'break-h' }, ['3 · The Break']),
     el('p', { class: 'lead' }, [
-      'Turing & Welchman’s Bombe weaponised the flaw above. Place a ',
+      'Polish cryptanalysts first used permutation methods and the bomba against earlier procedures. ',
+      'The later Turing–Welchman Bombe used cribs and menus, and U.S. Navy systems extended that lineage for naval traffic. In this teaching-scale model, place a ',
       el('em', {}, ['crib']),
       ' (known/guessed plaintext) against ciphertext, build the linkage ',
       el('em', {}, ['menu']),
-      ', then let the simulated Bombe deduce settings by propagating a plugboard guess until it ',
+      ', then let the simulated British-Bombe-style search deduce settings by propagating a plugboard guess until it ',
       'closes consistently or hits a contradiction.',
     ]),
     el('p', { class: 'aside' }, [
