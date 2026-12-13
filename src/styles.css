@@ -224,6 +224,7 @@ textarea { resize: vertical; }
 .btn-attack { background-color: var(--alarm); color: var(--on-alarm); border-color: var(--alarm); }
 .btn-attack:hover { filter: brightness(1.08); background-color: var(--alarm); }
 .btn-load { background-color: var(--win); color: var(--on-win); border-color: var(--win); }
+.btn-load:hover { filter: brightness(1.08); background-color: var(--win); }
 .copy-btn {
   font: 0.78rem var(--mono); cursor: pointer;
   background-color: transparent; color: var(--accent-ink);

@@ -35,4 +35,16 @@ for (const theme of ['dark'] as const) {
       expect(contrast(rgb(colors.border), rgb(colors.background))).toBeGreaterThanOrEqual(3);
     }
   });
+
+  test(`${theme} highlighted load control retains text contrast while hovered`, async ({ page }) => {
+    await page.goto('.');
+
+    const load = page.getByRole('button', { name: '🎯 Start challenge' });
+    await load.hover();
+    const colors = await load.evaluate((element) => {
+      const style = getComputedStyle(element);
+      return { text: style.color, background: style.backgroundColor };
+    });
+    expect(contrast(rgb(colors.text), rgb(colors.background))).toBeGreaterThanOrEqual(4.5);
+  });
 }
