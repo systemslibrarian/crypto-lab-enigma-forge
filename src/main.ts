@@ -97,7 +97,7 @@ const challengeShell = el('section', {
   tabindex: '0',
 }, [
   el('h2', { id: 'challenge-shell-title' }, ['Challenge']),
-  el('p', { class: 'challenge-loading' }, ['The shared Python workspace loads when you open this section.']),
+  el('p', { class: 'challenge-loading' }, ['The Python workspace loads when this section comes near the screen.']),
 ]);
 
 panels = [controls, machine, path, flaw, brk, comparison, limits, appendix];
@@ -126,19 +126,38 @@ function mountChallenge(): Promise<void> {
   challengeMount = import('./student-challenge').then(({ mountEnigmaForgeChallenge }) => {
     challengeShell.replaceChildren();
     mountEnigmaForgeChallenge(challengeShell);
+  }, (error: unknown) => {
+    // A failed download must not leave the section silently empty; the next attempt tries again.
+    challengeMount = undefined;
+    challengeShell.querySelector('.challenge-load-error')?.remove();
+    challengeShell.append(el('p', { class: 'challenge-load-error', role: 'alert' }, [
+      'The Challenge could not be loaded. Check your connection, then reload the page or open the Challenge link again.',
+    ]));
+    throw error;
   });
   return challengeMount;
 }
+
+// The panel loads when the Challenge, or any block after it (Further reading, the verse), comes
+// near the screen: an observer only reports changes, so a reader who jumps past the Challenge
+// would otherwise never get it.
+const nearChallenge = new IntersectionObserver((entries) => {
+  if (!entries.some((entry) => entry.isIntersecting)) return;
+  nearChallenge.disconnect();
+  void mountChallenge().catch(() => undefined);
+}, { rootMargin: '600px' });
+nearChallenge.observe(challengeShell);
+for (let block = app.nextElementSibling; block; block = block.nextElementSibling) nearChallenge.observe(block);
 
 function routeChallengeHash(): void {
   const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
   if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
   if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
-    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }));
+    void mountChallenge().then(() => challengeShell.scrollIntoView({ block: 'start' }), () => challengeShell.scrollIntoView({ block: 'start' }));
   }
 }
 
-challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge(); });
+challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge().catch(() => undefined); });
 window.addEventListener('hashchange', routeChallengeHash);
 
 // A scenario in the URL hash reproduces a shared state on load.

@@ -2,6 +2,14 @@ import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 const SOLUTION = readFileSync(new URL('../python/solutions/crib_search.py', import.meta.url), 'utf8');
+// The worked solution with its key idea removed: it no longer compares with the crib, so it
+// checks and returns the first start position it tries, A A A.
+const CRIB_CHECK = `                if enigma(ciphertext[:1], start) != crib[:1]:
+                    continue
+                if enigma(ciphertext[:len(crib)], start) != crib:
+                    continue
+`;
+const CONTROL = SOLUTION.replace(CRIB_CHECK, '');
 const NEGATIVE = `def recover(oracle) -> bytes:
     oracle.info()
     oracle.decrypt_window(bytes([0, 0, 0]))
@@ -69,6 +77,11 @@ test.describe('Python rotor-position recovery Challenge', () => {
     expect(await runBatch(page, NEGATIVE, 10)).toBe(0);
     expect(await page.locator('#student-state').getAttribute('data-run-id')).not.toBe(firstId);
     await expect(page.locator('#student-stat-explanation')).toContainText('1/16,224');
+    // The control wins a game only when the secret start is A A A: 1 in 16,224, so 10 games
+    // contain a win with probability below 0.07%.
+    expect(CONTROL).not.toBe(SOLUTION);
+    expect(await runBatch(page, CONTROL, 10)).toBe(0);
+    await expect(page.locator('#student-trial')).toContainText('not the secret start positions');
   });
 
   test('edits retire results, no-op events preserve them, reruns are fresh and duplicates are ignored', async ({ page }) => {
@@ -98,6 +111,10 @@ test.describe('Python rotor-position recovery Challenge', () => {
       ['def recover(oracle) -> bytes:\n    return "HCT"\n', 'must be a byte array'],
       ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([0, 0, 0]))\n    oracle.decrypt_window(bytes([0, 0, 0]))\n    return bytes([0, 0, 0])\n', 'Over budget'],
       ["def recover(oracle) -> bytes:\n    raise ValueError('student boom')\n", 'student boom'],
+      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window([7, 2, 19])\n    return bytes([7, 2, 19])\n', 'must be a byte array of 3 bytes'],
+      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([7, 2, 19]))\n    return [7, 2, 19]\n', 'It is a list'],
+      ['def recover(oracle) -> bytes:\n    oracle.decrypt_window(bytes([7, 26, 19]))\n    return bytes([7, 2, 19])\n', 'from 0 through 25'],
+      ['def recover(oracle) -> bytes:\n    for _ in range(3):\n        oracle.info()\n    return bytes([7, 2, 19])\n', 'at most 2 calls'],
     ] as const) {
       await page.locator('#student-code').fill(source);
       await page.locator('#student-run').click();
@@ -113,6 +130,28 @@ test.describe('Python rotor-position recovery Challenge', () => {
     await page.locator('#student-code').fill(`# ${'x'.repeat(9000)}\n${NEGATIVE}`);
     await page.locator('#student-share').click();
     await expect(page.locator('#student-share-status')).toContainText('too long to share as a link');
+  });
+
+  test('the panel loads near the screen and below the top bar, and a failed download is named', async ({ page }) => {
+    await page.goto('.');
+    await expect(page.locator('#student-code')).toHaveCount(0);
+    await page.locator('#lecture-reading').scrollIntoViewIfNeeded();
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+
+    await page.goto('./#challenge');
+    await page.reload();
+    await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
+    await expect.poll(async () => {
+      const bar = await page.locator('.cl-topbar').boundingBox();
+      const panel = await page.locator('#challenge').boundingBox();
+      return bar && panel ? panel.y - (bar.y + bar.height) : -1;
+    }).toBeGreaterThanOrEqual(0);
+
+    const broken = await page.context().newPage();
+    await broken.route('**/assets/student-challenge-*.js', (route) => route.fulfill({ status: 404, body: 'gone' }));
+    await broken.goto('./#challenge');
+    await expect(broken.locator('#challenge [role="alert"]')).toContainText('The Challenge could not be loaded');
+    await broken.close();
   });
 
   test('runtime-load failure names the cause, links the kit, and later recovers', async ({ page }) => {

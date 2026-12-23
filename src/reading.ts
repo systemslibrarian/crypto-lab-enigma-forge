@@ -76,11 +76,11 @@ export const READING_DATA = {
     challenge: [
       {
         paper: 'weaknesses',
-        why: 'The self-encryption prohibition supplies the safe crib-position rejection rule; reciprocity alone is not used as that filter.',
+        why: 'It names self-coding (no letter encrypts to itself) and reciprocal coding as the main technical weaknesses of Enigma. Reciprocal coding is why your program can decrypt by running the ciphertext through the same machine from a guessed start position.',
       },
       {
         paper: 'modern',
-        why: 'The experimental method motivates stating the known settings, bounded start-position space and exact acceptance rule instead of claiming a general Enigma break.',
+        why: 'It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib.',
       },
     ],
   },

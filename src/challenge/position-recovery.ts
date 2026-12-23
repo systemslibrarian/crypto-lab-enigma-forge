@@ -23,6 +23,8 @@ export const CHALLENGE_CORPUS = [
 ] as const;
 
 export const CHALLENGE_CRIB_LENGTH = 18;
+/** The shared Python runner stops a game after 4,000 ms; the kit uses the same limit. */
+export const CHALLENGE_TIME_LIMIT_SECONDS = 4;
 
 const PUBLIC_SETTINGS = {
   rotorOrder: ['I', 'II', 'III'],
@@ -43,7 +45,8 @@ function randomBelow(limit: number): number {
   return draw[0] % limit;
 }
 
-const webPlatform: PositionRecoveryPlatform = {
+/** The page's secret draws: crypto.getRandomValues with rejection sampling. */
+export const webPlatform: PositionRecoveryPlatform = {
   positions: () => Uint8Array.of(
     randomBelow(26),
     CHALLENGE_ALLOWED_MIDDLE_POSITIONS[randomBelow(CHALLENGE_ALLOWED_MIDDLE_POSITIONS.length)],
@@ -62,7 +65,21 @@ function settings(positions: Uint8Array): MachineSettings {
   };
 }
 
+function describeValue(raw: unknown): string {
+  if (Array.isArray(raw)) return 'a list';
+  if (typeof raw === 'string') return 'a text';
+  if (raw === null || raw === undefined) return 'None';
+  if (typeof raw === 'number') return 'a number';
+  if (typeof raw === 'boolean') return 'True or False';
+  return 'a dict';
+}
+
+/** Only bytes count as positions, on the page and in the kit alike. A Python
+ * list arrives here as an array, which readBytes alone would accept. */
 function parsePositions(raw: unknown, where: string): Uint8Array {
+  if (!(raw instanceof Uint8Array)) {
+    throw new Error(`${where} must be a byte array of 3 bytes, written in Python as bytes([left, middle, right]), for example bytes([7, 2, 19]). It is ${describeValue(raw)}.`);
+  }
   const positions = readBytes(raw, where, { exact: 3 });
   positions.forEach((position, index) => {
     if (position > 25) throw new Error(`${where}: byte ${index} must be a rotor position from 0 through 25.`);
@@ -141,10 +158,10 @@ export function createPositionRecoveryChallenge(
         won,
         title: won ? 'Rotor positions recovered' : 'Candidate positions rejected',
         detail: won
-          ? 'The three returned bytes are the fresh left, middle and right start positions, and the authoritative Enigma path confirmed the crib and full ciphertext.'
+          ? 'Your three bytes are the secret left, middle and right start positions. Your decrypt_window call with these bytes gave the crib, and the whole ciphertext decrypts to the message.'
           : exact && !confirmed
-            ? 'The positions are exact, but this program did not confirm them through oracle.decrypt_window in this trial.'
-            : 'The returned positions do not reproduce this trial’s crib and full plaintext under the public settings.',
+            ? 'Your three bytes are the secret start positions, but your one decrypt_window call did not use these same bytes. Call decrypt_window with your answer before you return it.'
+            : 'Your three bytes are not the secret start positions: they do not decrypt this game’s ciphertext to its message.',
         record: {
           exact_position_match: exact,
           confirmed_crib: confirmed,

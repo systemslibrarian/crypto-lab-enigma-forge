@@ -8,7 +8,9 @@ import {
 import starter from '../python/starters/recover.py?raw';
 import solution from '../python/solutions/crib_search.py?raw';
 import {
+  CHALLENGE_CRIB_LENGTH,
   CHALLENGE_POSITION_SPACE,
+  CHALLENGE_TIME_LIMIT_SECONDS,
   createPositionRecoveryChallenge,
 } from './challenge/position-recovery';
 import { withReading } from './reading';
@@ -20,41 +22,41 @@ const blindChance = `1/${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')}`;
 
 const exercise: StudentExercise<Uint8Array> = {
   id: 'enigma-forge-position-recovery',
-  label: 'Recover the three start positions',
+  label: 'Recover the start position',
   description:
-    'Search the disclosed Enigma I start-position space, use the known plaintext window to select a candidate, and confirm it with the authoritative machine oracle.',
+    'Try every start position, use the crib to find the right one, and check it once with decrypt_window.',
   inputHint:
-    'Return exactly three bytes in left, middle, right order. Each byte is an integer from 0 for A through 25 for Z.',
+    'Return bytes([left, middle, right]): three numbers, each from 0 (A) to 25 (Z). For example, bytes([7, 2, 19]) means H C T.',
   apiHint:
-    'def recover(oracle) calls info() for the public settings, ciphertext, crib and offset; it may call decrypt_window(positions) once, then returns exactly three position bytes.',
+    `info() returns the public settings, the ciphertext and the ${CHALLENGE_CRIB_LENGTH}-letter crib. decrypt_window(positions) takes three bytes, decrypts the ciphertext from those start positions and returns its first ${CHALLENGE_CRIB_LENGTH} letters. You may call decrypt_window once and info() at most twice.`,
   metric: {
     kind: 'recovery',
     explanation:
-      `Recovery success is the fraction of fresh messages and uniformly sampled eligible start positions recovered exactly. The game excludes middle starts E and F because those pre-step states can converge; a blind eligible guess succeeds with probability ${blindChance}. Exhaustive search with the declared crib should recover every sampled trial.`,
+      `Success rate: the share of games in which your program returned the exact secret start position and checked it with decrypt_window. The middle rotor never starts at E or F, so there are 26 × 24 × 26 = ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions, and a blind guess wins a game with probability ${blindChance}. A search over all start positions with the crib should win every game.`,
   },
   card: withReading('challenge', {
     construction:
-      'Enigma I with public rotors I–II–III, ring AAA, reflector B and no plugboard; each trial samples a fresh eligible three-letter start position and a message from the pinned teaching corpus',
+      'Enigma I with rotors I, II, III (left to right), ring settings A A A, reflector B and no plugboard. Each game picks a fresh secret start position and one of four fixed German messages.',
     game:
-      'Use the public ciphertext and eighteen-letter crib to recover the exact left, middle and right start positions.',
+      `Use the ciphertext and the ${CHALLENGE_CRIB_LENGTH}-letter crib (the first ${CHALLENGE_CRIB_LENGTH} letters of the message) to find the exact left, middle and right start positions.`,
     budget:
-      'Two public info calls and one counted decrypt_window call. Local computation over all 17,576 candidates is unrestricted; the sampled middle start is not E or F so the exact pre-step state is identifiable.',
+      `info() at most twice and decrypt_window() once per game. Your own computation has no limit on calls: your program may try all 26 × 26 × 26 = 17,576 start positions itself, within ${CHALLENGE_TIME_LIMIT_SECONDS} seconds per game.`,
     predict:
-      `The reference search predicts exact recovery on every declared trial. A blind return has probability ${blindChance}.`,
+      `How many of 10 games will a search over all start positions win? How likely is a blind guess to win one game? (There are ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions.)`,
   }),
   starter: 'async function attack(_oracle) { return new Uint8Array([0, 0, 0]); }',
   python: {
     starter,
     apiHint:
-      'def recover(oracle) -> bytes returns exactly three bytes, each from 0 through 25, ordered left, middle, right.',
+      'def recover(oracle) -> bytes must return bytes([left, middle, right]), each number from 0 (A) to 25 (Z). A list such as [7, 2, 19] is not accepted.',
   },
   worked: {
     source: 'async function attack(_oracle) { return new Uint8Array([0, 0, 0]); }',
     pythonSource: solution,
-    title: 'Enumerate the public start-position space',
-    prediction: 'The first candidate whose local decryption contains the declared crib is confirmed once by the authoritative oracle.',
+    title: 'Try every start position against the crib',
+    prediction: 'It wins every game: only the secret start position turns the ciphertext back into the crib, and the program checks that one start position with decrypt_window.',
     explanation:
-      'The solution independently implements the public Enigma transformations, tests all 26³ start positions against the crib, and spends its single oracle call only on the surviving candidate. The checker then re-decrypts the entire ciphertext with the lab’s existing machine. This is a bounded toy setting with fixed public configuration, not a claim that every Enigma message is this easy to recover.',
+      `The rotor order, ring settings, reflector and plugboard are public, so the only secret is the start position: 17,576 possibilities. The program decrypts the start of the ciphertext from each one and keeps the one that gives the crib. Most wrong start positions already fail on the first letter, so the search takes well under a second. With ${CHALLENGE_CRIB_LENGTH} letters, in practice only the secret start position gives the whole crib. The game then decrypts the whole ciphertext again with the lab’s own Enigma code. In real use, the rotor order, ring settings and plugboard were secret too, so the search was very much larger; The Break above shows how a crib helped there. This game is a small, fixed case, not a break of every Enigma setting.`,
   },
   createGame: () => createPositionRecoveryChallenge(),
 };
@@ -68,26 +70,27 @@ export function mountEnigmaForgeChallenge(panel: HTMLElement): StudentWorkspace 
     level: 'Beginner',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    goal: 'Recover the fresh three-letter Enigma start position from a ciphertext and known plaintext window.',
+    goal: 'Find the secret start position of the three Enigma rotors from a ciphertext and a crib.',
     intro:
-      'A crib gives you a small piece of expected plaintext, while the daily machine configuration is already public in this exercise. Your program searches the remaining start positions and measures whether it recovers the fresh one exactly. The result demonstrates a bounded known-plaintext search, not a universal break of every Enigma configuration.',
+      `In this game, everything about the Enigma machine is public except where its three rotors start. You get a ciphertext and the first ${CHALLENGE_CRIB_LENGTH} letters of its message, called a crib (known plaintext). Your program tries the possible start positions and keeps the one that turns the ciphertext back into the crib. This shows a search with known plaintext in one small, fixed setting; it does not break every Enigma setting.`,
     rules:
-      'Each trial uniformly samples fresh left and right starts plus a middle start other than E or F, then selects a message from the pinned teaching corpus. E/F are excluded because Enigma’s pre-keypress step makes 650 pairs of full-space states converge, so ciphertext cannot identify which pre-step member was used. info() exposes the fixed rotor order, rings, reflector, empty plugboard, ciphertext, crib and offset. decrypt_window(positions) accepts exactly three bytes from 0 through 25 and may be called once. A win requires exact position equality, a matching crib from that oracle call and a full re-decryption through the authoritative browser Machine. Invalid calls, malformed returns, exceptions and timeouts fail closed.',
+      `Each game picks a fresh secret start position at random and one of four fixed messages. info() gives the public settings (rotors I, II, III, ring settings A A A, reflector B, no plugboard), the ciphertext and the crib, which starts at the first letter. decrypt_window(positions) takes three bytes, decrypts the ciphertext from those start positions and returns its first ${CHALLENGE_CRIB_LENGTH} letters. You may call it once. You win when the three bytes you return are the secret start positions and your one decrypt_window call used the same three bytes. A second decrypt_window call, a third info() call, a value that is not three bytes from 0 to 25, an error in your program or a game longer than ${CHALLENGE_TIME_LIMIT_SECONDS} seconds stops the run with an error, never a win. The secret middle rotor never starts at E or F. The rotors move once before the first letter, so some pairs of start positions give exactly the same ciphertext: for example A E B and B F B. No program could tell such a pair apart, so the game never uses them.`,
     runtimeHint:
-      'Every trial receives a fresh Python namespace, message and start position. Python runs in an isolated worker with an external deadline; a timeout terminates it and a later Run starts clean.',
+      `Every game starts your program fresh, with a new message and a new secret start position. Python runs in a separate worker. A game that takes longer than ${CHALLENGE_TIME_LIMIT_SECONDS} seconds is stopped, and the next Run starts clean.`,
     traceHint:
-      'The transcript contains the public settings, ciphertext, crib and the candidate confirmation. It does not expose the sampled start positions unless your program recovers them.',
+      'The last completed game shows the calls your program made: the public values from info() and the input and output of your decrypt_window call. The game itself never shows the secret start position.',
     languages: ['python'],
     classroom: {
       title: 'A classroom experiment',
       steps: [
-        'Predict the blind baseline for the declared eligible rotor positions.',
-        'Reproduce the public Enigma stepping and signal path in Python.',
-        'Use the crib to search all start positions, then confirm one survivor.',
-        'Keep the conclusion scoped to this fixed, no-plugboard teaching game.',
+        `Predict: how likely is a blind guess to win one game? There are ${CHALLENGE_POSITION_SPACE.toLocaleString('en-US')} possible secret start positions.`,
+        'Read the enigma() function in the starter. Check that decrypting with the right start position gives the message back.',
+        'Write the search: try every start position and keep the one whose decryption begins with the crib. Check it once with decrypt_window.',
+        'Run 10 to 20 games and compare the success rate with your prediction.',
+        'Discuss: which settings does this game make public that a real Enigma operator kept secret?',
       ],
       handIn:
-        'Submit your Python program, completed run identifier, successes and Wilson interval, plus one sentence naming a condition this game fixes in advance.',
+        'Hand in your Python program, the file from Export experiment JSON, the number of wins with the Wilson interval shown on the page, and one sentence that names a setting this game makes public.',
     },
     defaultTrials: 10,
     maxTrials: 20,

@@ -23,6 +23,13 @@ const owners = {
   'four-byte result accepted': 'rejects wrong positions, malformed returns and invalid bytes with their actual cause',
   'position byte twenty-six accepted': 'rejects wrong positions, malformed returns and invalid bytes with their actual cause',
   'two-byte platform position accepted': 'rejects invalid platform samples before exposing an oracle',
+  'Python list accepted as positions': 'refuses a Python list as positions, in the oracle call and in the answer, as the kit does',
+  'third info call allowed': 'allows two info calls and ends the game on the third',
+  'info discloses the secret positions': 'discloses only the public settings, ciphertext and crib in info()',
+  'middle start E can be drawn': 'pins the bounded position space, crib width and one-query budget',
+  'secret draw is not random': 'draws a fresh secret start position and message for every game',
+  'one message for every game': 'draws a fresh secret start position and message for every game',
+  'wrong answer told it is exact': 'explains each result in its own words',
 };
 
 const mutations = [
@@ -35,6 +42,13 @@ const mutations = [
   ['four-byte result accepted', "const positions = readBytes(raw, where, { exact: 3 });", "const positions = readBytes(raw, where, { min: 3, max: 4 });"],
   ['position byte twenty-six accepted', 'if (position > 25)', 'if (position > 26)'],
   ['two-byte platform position accepted', 'if (positions.length !== 3 ||', 'if (positions.length !== 2 ||'],
+  ['Python list accepted as positions', '  if (!(raw instanceof Uint8Array)) {', '  if (false) {'],
+  ['third info call allowed', '    publicLimit: 2,', '    publicLimit: 3,'],
+  ['info discloses the secret positions', '          crib_offset: CHALLENGE_CRIB_OFFSET,', '          crib_offset: CHALLENGE_CRIB_OFFSET, start: [...positions],'],
+  ['middle start E can be drawn', '  0, 1, 2, 3, 6, 7,', '  0, 1, 2, 3, 4, 6, 7,'],
+  ['secret draw is not random', '  do crypto.getRandomValues(draw); while (draw[0] >= ceiling);', '  draw[0] = ceiling - limit;'],
+  ['one message for every game', '  corpusIndex: () => randomBelow(CHALLENGE_CORPUS.length),', '  corpusIndex: () => 0,'],
+  ['wrong answer told it is exact', '          : exact && !confirmed', '          : !confirmed'],
 ];
 
 function run(command, args) {
