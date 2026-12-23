@@ -240,7 +240,7 @@ export function buildMachinePanel(state: AppState, refresh: () => void): Panel {
     ]),
   ]);
 
-  const root = el('section', { class: 'panel machine', 'aria-labelledby': 'machine-h' }, [
+  const root = el('section', { id: 'exhibit-machine', class: 'panel machine', 'aria-labelledby': 'machine-h' }, [
     el('h2', { id: 'machine-h' }, ['1 · The Machine']),
     el('p', { class: 'lead' }, [
       'A faithful Enigma I (3-rotor Wehrmacht) simulation: plugboard → rotors → reflector → back. ',

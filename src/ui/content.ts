@@ -21,7 +21,7 @@ export function buildComparisonPanel(): Panel {
       )),
     ]);
 
-  const root = el('section', { class: 'panel comparison', 'aria-labelledby': 'cmp-h' }, [
+  const root = el('section', { id: 'exhibit-comparison', class: 'panel comparison', 'aria-labelledby': 'cmp-h' }, [
     el('h2', { id: 'cmp-h' }, ['Why it looked unbreakable — and why it broke']),
     el('p', { class: 'lead' }, [
       'The takeaway is not merely “Enigma was broken,” but that a vast keyspace can fail when ',

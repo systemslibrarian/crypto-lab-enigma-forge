@@ -12,7 +12,7 @@ test('Challenge and Further reading have zero axe A/AA violations in the reachab
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./#challenge');
   await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
-  await expect(page.locator('#lecture-reading')).toBeVisible();
+  await expect(page.locator('#further-reading')).toBeVisible();
   let results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   expect(results.violations).toEqual([]);
 

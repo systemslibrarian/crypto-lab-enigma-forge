@@ -1,4 +1,4 @@
-// SECTION 2 — THE FLAW. An interactive proof that, for the current settings, no
+// SECTION 3 — THE FLAW. An interactive proof that, for the current settings, no
 // letter ever maps to itself. The empty diagonal IS the crack the Bombe pries
 // open. Styled as ALARM (this is the cipher's weakness), with icon + text +
 // colour so it is never colour-only.
@@ -19,8 +19,8 @@ export function buildFlawPanel(): Panel {
   const strip = el('div', { class: 'flaw-strip mono', 'aria-hidden': 'false' });
   const verdict = el('p', { class: 'flaw-verdict', role: 'status', 'aria-live': 'polite' });
 
-  const root = el('section', { class: 'panel flaw', 'aria-labelledby': 'flaw-h' }, [
-    el('h2', { id: 'flaw-h' }, ['2 · The Flaw']),
+  const root = el('section', { id: 'exhibit-flaw', class: 'panel flaw', 'aria-labelledby': 'flaw-h' }, [
+    el('h2', { id: 'flaw-h' }, ['3 · The Flaw']),
     el('p', { class: 'lead' }, [
       'Because the reflector pairs every letter with a ',
       el('em', {}, ['different']),
@@ -29,7 +29,7 @@ export function buildFlawPanel(): Panel {
     ]),
     el('p', { class: 'aside' }, [
       'That single fact is the crack in the armour: it lets an attacker reject any crib placement ',
-      'where a guessed letter sits over an equal ciphertext letter (Section 3).',
+      'where a guessed letter sits over an equal ciphertext letter (Section 4).',
     ]),
     el('div', { class: 'flaw-grid' }, [
       el('figure', { class: 'flaw-fig' }, [

@@ -1,0 +1,71 @@
+{
+  "checkedUtc": "2026-12-13",
+  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The one entry without a DOI (Wilcox, National Security Agency monograph, catalog CM387) links to its official NSA record, which was checked on the same day.",
+  "records": [
+    {
+      "doi": "10.1080/0161-119791885779",
+      "title": "ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor",
+      "authors": [
+        "David H. Hamer"
+      ],
+      "year": 1997,
+      "venue": "Cryptologia",
+      "volume": "21",
+      "issue": "1",
+      "pages": "47–50",
+      "catalogId": "CM316",
+      "citation": "David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/01611194.2015.1028680",
+      "title": "Human factors and missed solutions to Enigma design weaknesses",
+      "authors": [
+        "Harold Thimbleby"
+      ],
+      "year": 2016,
+      "venue": "Cryptologia",
+      "volume": "40",
+      "issue": "2",
+      "pages": "177–202",
+      "catalogId": "CL13138",
+      "citation": "Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.4064/am-16-4-543-559",
+      "title": "An application of the theory of permutations in breaking the Enigma cipher",
+      "authors": [
+        "M. Rejewski"
+      ],
+      "year": 1980,
+      "venue": "Applicationes Mathematicae",
+      "volume": "16",
+      "issue": "4",
+      "pages": "543–559",
+      "catalogId": "CM351",
+      "citation": "M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/01611194.2016.1238423",
+      "title": "Modern breaking of Enigma ciphertexts",
+      "authors": [
+        "Olaf Ostwald",
+        "Frode Weierud"
+      ],
+      "year": 2017,
+      "venue": "Cryptologia",
+      "volume": "41",
+      "issue": "5",
+      "pages": "395–421",
+      "catalogId": "CM312",
+      "citation": "Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421.",
+      "metadataSource": "Crossref",
+      "checkedUtc": "2026-12-13"
+    }
+  ]
+}

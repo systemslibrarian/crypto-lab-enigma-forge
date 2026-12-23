@@ -44,10 +44,10 @@ test.describe('Python rotor-position recovery Challenge', () => {
       '🎯 Challenge — write your own attack in Python and measure it →',
     );
     await expect(page.locator('main > section').last()).toHaveId('challenge');
-    await expect(page.locator('#lecture-reading')).toBeVisible();
-    await expect(page.locator('main #lecture-reading')).toHaveCount(0);
-    await expect(page.locator('#lecture-reading h2')).toHaveText('Further reading');
-    await expect(page.locator('#lecture-reading li')).toHaveCount(5);
+    await expect(page.locator('#further-reading')).toBeVisible();
+    await expect(page.locator('main #further-reading')).toHaveCount(0);
+    await expect(page.locator('#further-reading h2')).toHaveText('Further reading');
+    await expect(page.locator('#further-reading li')).toHaveCount(5);
     expect(pyodideRequests).toEqual([]);
 
     for (const anchor of ['student-adversary', 'attack-challenge', 'challenge']) {
@@ -59,6 +59,7 @@ test.describe('Python rotor-position recovery Challenge', () => {
     await expect(page.locator('.challenge-kind')).toHaveText('Recover');
     await expect(page.locator('.challenge-level')).toHaveText('Beginner');
     await expect(page.locator('#challenge')).toHaveAttribute('data-language', 'python');
+    await expect(page.locator('#challenge')).toHaveAttribute('data-runner-release', '2026.12.10.1');
     await expect(page.locator('input[name="student-language"]')).toHaveCount(0);
     await expect(page.locator('#student-code')).toHaveValue(/^def recover\(oracle\) -> bytes:/);
     expect(
@@ -135,7 +136,7 @@ test.describe('Python rotor-position recovery Challenge', () => {
   test('the panel loads near the screen and below the top bar, and a failed download is named', async ({ page }) => {
     await page.goto('.');
     await expect(page.locator('#student-code')).toHaveCount(0);
-    await page.locator('#lecture-reading').scrollIntoViewIfNeeded();
+    await page.locator('#further-reading').scrollIntoViewIfNeeded();
     await expect(page.locator('#student-code')).toBeVisible({ timeout: 180_000 });
 
     await page.goto('./#challenge');

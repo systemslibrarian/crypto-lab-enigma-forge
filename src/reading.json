@@ -1,0 +1,45 @@
+[
+  {
+    "label": "The Machine and Signal Path",
+    "citation": "David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50.",
+    "doi": "10.1080/0161-119791885779",
+    "catalogId": "CM316",
+    "checkedUtc": "2026-12-13",
+    "note": "The Machine and Signal Path: The mechanism and diagrams distinguish the middle rotor’s two consecutive advances, the anomaly reproduced by the live ADU sequence."
+  },
+  {
+    "label": "The Flaw, Challenge",
+    "citation": "Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202.",
+    "doi": "10.1080/01611194.2015.1028680",
+    "catalogId": "CL13138",
+    "checkedUtc": "2026-12-13",
+    "note": "The Flaw: The design analysis treats reciprocity and the prohibition on self-encryption as distinct properties, matching the separate checks in the appendix. Challenge: It names self-coding (no letter encrypts to itself) and reciprocal coding as the main technical weaknesses of Enigma. Reciprocal coding is why your program can decrypt by running the ciphertext through the same machine from a guessed start position."
+  },
+  {
+    "label": "The Break",
+    "citation": "M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559.",
+    "doi": "10.4064/am-16-4-543-559",
+    "catalogId": "CM351",
+    "checkedUtc": "2026-12-13",
+    "note": "The Break: Sections 1–3 describe the doubled-indicator permutations behind the Polish recovery method; this is historical context, not the crib search implemented here."
+  },
+  {
+    "label": "The Break",
+    "citation": "Jennifer Wilcox, “Solving the Enigma: History of the Cryptanalytic Bombe,” Center for Cryptologic History, National Security Agency, revised 2006.",
+    "doi": null,
+    "officialSource": "https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "A monograph published by the National Security Agency; the lab has no DOI for it and links to its official NSA record.",
+    "catalogId": "CM387",
+    "checkedUtc": "2026-12-13",
+    "note": "The Break: The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems."
+  },
+  {
+    "label": "The Break, Challenge",
+    "citation": "Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421.",
+    "doi": "10.1080/01611194.2016.1238423",
+    "catalogId": "CM312",
+    "checkedUtc": "2026-12-13",
+    "note": "The Break: The search conditions and short-message limits show why a bounded recovery needs declared machine settings and enough ciphertext or known plaintext. Challenge: It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib."
+  }
+]

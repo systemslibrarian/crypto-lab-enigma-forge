@@ -107,7 +107,7 @@ npm run dev
 ```
 
 ```bash
-npm test             # 80 unit tests (Vitest); one of them runs the Python kit's 17 tests
+npm test             # 88 unit tests (Vitest); one of them runs the Python kit's 17 tests
 npm run test:python  # the Python kit's 17 tests on their own
 npm run build        # tsc --noEmit + production Vite build
 npm run test:e2e     # claims, Challenge, Further reading and accessibility gates
@@ -119,15 +119,34 @@ shared fixture and standard-library tests. The kit has the browser game's fresh 
 three-byte checks, win rule and 4-second limit, and runs the student's program in a separate
 Python process, as the page runs it in a separate worker.
 
-## Primary Sources
+## Further Reading
 
-- **The Machine and Signal Path.** David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50. [doi:10.1080/0161-119791885779](https://doi.org/10.1080/0161-119791885779) — The mechanism and diagrams distinguish the middle rotor’s two consecutive advances, the anomaly reproduced by the live ADU sequence. (Catalog CM316; Crossref checked 2026-12-13.)
-- **The Flaw, Challenge.** Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202. [doi:10.1080/01611194.2015.1028680](https://doi.org/10.1080/01611194.2015.1028680) — The analysis treats reciprocity and no self-encryption as distinct properties and supports the crib rejection rule used in The Break; the Challenge decrypts by reciprocity. (Catalog CL13138; Crossref checked 2026-12-13.)
-- **The Break.** M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559. [doi:10.4064/am-16-4-543-559](https://doi.org/10.4064/am-16-4-543-559) — Sections 1–3 describe the doubled-indicator permutations behind the Polish method, which is historical context rather than the crib search implemented here. (Catalog CM351; Crossref checked 2026-12-13.)
-- **The Break.** Jennifer Wilcox, “Solving the Enigma: History of the Cryptanalytic Bombe,” Center for Cryptologic History, National Security Agency, revised 2006. [Official source (no DOI)](https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/) — The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems. (Catalog CM387; official record checked 2026-12-13.)
-- **The Break, Challenge.** Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421. [doi:10.1080/01611194.2016.1238423](https://doi.org/10.1080/01611194.2016.1238423) — The search conditions and short-message limits motivate declaring the known settings, bounded position space and exact acceptance rule. (Catalog CM312; Crossref checked 2026-12-13.)
+<!-- BEGIN GENERATED FURTHER READING -->
+
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **The Machine and Signal Path.** David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50. [doi:10.1080/0161-119791885779](https://doi.org/10.1080/0161-119791885779). The Machine and Signal Path: The mechanism and diagrams distinguish the middle rotor’s two consecutive advances, the anomaly reproduced by the live ADU sequence.
+- **The Flaw, Challenge.** Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202. [doi:10.1080/01611194.2015.1028680](https://doi.org/10.1080/01611194.2015.1028680). The Flaw: The design analysis treats reciprocity and the prohibition on self-encryption as distinct properties, matching the separate checks in the appendix. Challenge: It names self-coding (no letter encrypts to itself) and reciprocal coding as the main technical weaknesses of Enigma. Reciprocal coding is why your program can decrypt by running the ciphertext through the same machine from a guessed start position.
+- **The Break.** M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559. [doi:10.4064/am-16-4-543-559](https://doi.org/10.4064/am-16-4-543-559). The Break: Sections 1–3 describe the doubled-indicator permutations behind the Polish recovery method; this is historical context, not the crib search implemented here.
+- **The Break.** Jennifer Wilcox, “Solving the Enigma: History of the Cryptanalytic Bombe,” Center for Cryptologic History, National Security Agency, revised 2006. [Official source (no DOI)](https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/). The Break: The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems.
+- **The Break, Challenge.** Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421. [doi:10.1080/01611194.2016.1238423](https://doi.org/10.1080/01611194.2016.1238423). The Break: The search conditions and short-message limits show why a bounded recovery needs declared machine settings and enough ciphertext or known plaintext. Challenge: It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib.
+
+<!-- END GENERATED FURTHER READING -->
+
+Thimbleby’s analysis supports the crib rejection rule used in The Break; the Challenge decrypts by reciprocity.
 
 ## Related Demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Vigenère Break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/)
+- [Dead Sea Cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/)
+- [OTP Vault](https://systemslibrarian.github.io/crypto-lab-otp-vault/)
+- [Biham Lens](https://systemslibrarian.github.io/crypto-lab-biham-lens/)
+
+<!-- END GENERATED RELATED DEMOS -->
+
+### How the related labs connect to this one
 
 - [crypto-lab-vigenere-break](https://systemslibrarian.github.io/crypto-lab-vigenere-break/) — breaking a classical polyalphabetic cipher with Kasiski and frequency analysis.
 - [crypto-lab-dead-sea-cipher](https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/) — compare Enigma’s changing alphabet with three earlier pen-and-paper ciphers.

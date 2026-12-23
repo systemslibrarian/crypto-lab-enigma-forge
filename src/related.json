@@ -1,0 +1,6 @@
+[
+  { "id": "vigenere-break", "title": "Vigenère Break" },
+  { "id": "dead-sea-cipher", "title": "Dead Sea Cipher" },
+  { "id": "otp-vault", "title": "OTP Vault" },
+  { "id": "biham-lens", "title": "Biham Lens" }
+]

@@ -22,9 +22,9 @@ walked through it). Everything runs in the browser — no backend, nothing saved
    rotor windows advance, the **Signal Path** traces plugboard → rotors → reflector
    → back. Hit **⚙ Double-step demo** to show the middle rotor dragging the left one
    (windows go `ADV → AEW → BFX`).
-2. **The flaw** (Section 2). The substitution matrix has an **empty diagonal** — no
+2. **The flaw** (Section 3). The substitution matrix has an **empty diagonal** — no
    letter maps to itself. Say: *"One structural leak, and the keyspace starts to crack."*
-3. **Crib placement** (Section 3). The crib `WETTERBERICHT` is pre-placed. Point out
+3. **Crib placement** (Section 4). The crib `WETTERBERICHT` is pre-placed. Point out
    struck-out offsets: *"No letter self-encrypts, so these placements are impossible —
    for free, before any computation."*
 4. **Menu.** A surviving placement becomes a graph. The **coach** grades it; the

@@ -143,21 +143,45 @@
     else dedupeBanner();
   })();
 </script>
-    <!-- The lab renders into this element; it is the page's main landmark and
-         the skip-link target. It must stay a main element so the lab's own
-         cl-hero header is scoped out of the banner role (the shared topbar
-         above is the page's only banner). -->
-    <main id="app"></main>
+    <!-- One content column: the lab, then Further reading, Related demos and the verse. -->
+    <div class="page-column">
+      <!-- The lab renders into this element; it is the page's main landmark and
+           the skip-link target. It must stay a main element so the lab's own
+           cl-hero header is scoped out of the banner role (the shared topbar
+           above is the page's only banner). -->
+      <main id="app"></main>
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>The Machine and Signal Path.</strong> David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50. <a href="https://doi.org/10.1080/0161-119791885779" target="_blank" rel="noopener noreferrer">doi:10.1080/0161-119791885779</a>. The Machine and Signal Path: The mechanism and diagrams distinguish the middle rotor’s two consecutive advances, the anomaly reproduced by the live ADU sequence.</li>
+      <li><strong>The Flaw, Challenge.</strong> Harold Thimbleby, “Human factors and missed solutions to Enigma design weaknesses,” Cryptologia, vol. 40, no. 2, 2016, pp. 177–202. <a href="https://doi.org/10.1080/01611194.2015.1028680" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2015.1028680</a>. The Flaw: The design analysis treats reciprocity and the prohibition on self-encryption as distinct properties, matching the separate checks in the appendix. Challenge: It names self-coding (no letter encrypts to itself) and reciprocal coding as the main technical weaknesses of Enigma. Reciprocal coding is why your program can decrypt by running the ciphertext through the same machine from a guessed start position.</li>
+      <li><strong>The Break.</strong> M. Rejewski, “An application of the theory of permutations in breaking the Enigma cipher,” Applicationes Mathematicae, vol. 16, no. 4, 1980, pp. 543–559. <a href="https://doi.org/10.4064/am-16-4-543-559" target="_blank" rel="noopener noreferrer">doi:10.4064/am-16-4-543-559</a>. The Break: Sections 1–3 describe the doubled-indicator permutations behind the Polish recovery method; this is historical context, not the crib search implemented here.</li>
+      <li><strong>The Break.</strong> Jennifer Wilcox, “Solving the Enigma: History of the Cryptanalytic Bombe,” Center for Cryptologic History, National Security Agency, revised 2006. <a href="https://www.nsa.gov/History/Cryptologic-History/Historical-Publications/Historical-Publications-Lists/igphoto/2003087366/" target="_blank" rel="noopener noreferrer">Official source (no DOI)</a>. The Break: The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems.</li>
+      <li><strong>The Break, Challenge.</strong> Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421. <a href="https://doi.org/10.1080/01611194.2016.1238423" target="_blank" rel="noopener noreferrer">doi:10.1080/01611194.2016.1238423</a>. The Break: The search conditions and short-message limits show why a bounded recovery needs declared machine settings and enough ciphertext or known plaintext. Challenge: It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/">Vigenère Break</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/">Dead Sea Cipher</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/">OTP Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/">Biham Lens</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.ts"></script>
-    <section id="lecture-reading" class="reading-section" aria-labelledby="lecture-reading-title"></section>
-    <footer class="scripture-footer">
-      <p>Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-vigenere-break/" target="_blank" rel="noopener">crypto-lab-vigenere-break</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-dead-sea-cipher/" target="_blank" rel="noopener">crypto-lab-dead-sea-cipher</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-otp-vault/" target="_blank" rel="noopener">crypto-lab-otp-vault</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-biham-lens/" target="_blank" rel="noopener">crypto-lab-biham-lens</a>
-      </p>
-      <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
-    </footer>
   </body>
 </html>

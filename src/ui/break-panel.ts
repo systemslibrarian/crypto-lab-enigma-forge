@@ -1,4 +1,4 @@
-// SECTION 3 — THE BREAK. Crib placement (self-map rejection), menu construction
+// SECTION 4 — THE BREAK. Crib placement (self-map rejection), menu construction
 // with a quality coach, and the simulated Bombe with a live, cancellable search
 // that shows the space collapsing. Everything is ALARM/exploit-styled: a
 // struck-out alignment and a killed Bombe branch are wins for the attacker /
@@ -426,8 +426,8 @@ export function buildBreakPanel(
   }
 
   // ---------- static structure ----------
-  const root = el('section', { class: 'panel break', 'aria-labelledby': 'break-h' }, [
-    el('h2', { id: 'break-h' }, ['3 · The Break']),
+  const root = el('section', { id: 'exhibit-break', class: 'panel break', 'aria-labelledby': 'break-h' }, [
+    el('h2', { id: 'break-h' }, ['4 · The Break']),
     el('p', { class: 'lead' }, [
       'Polish cryptanalysts first used permutation methods and the bomba against earlier procedures. ',
       'The later Turing–Welchman Bombe used cribs and menus, and U.S. Navy systems extended that lineage for naval traffic. In this teaching-scale model, place a ',

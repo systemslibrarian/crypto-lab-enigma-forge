@@ -31,9 +31,9 @@ export function buildPathVisualizer(onDoubleStepDemo?: () => void): Panel {
     ? el('button', { type: 'button', class: 'btn', onclick: onDoubleStepDemo }, ['⚙ Double-step demo'])
     : null;
 
-  const root = el('section', { class: 'panel path', 'aria-labelledby': 'path-h' }, [
+  const root = el('section', { id: 'exhibit-path', class: 'panel path', 'aria-labelledby': 'path-h' }, [
     el('div', { class: 'io-head' }, [
-      el('h2', { id: 'path-h' }, ['Signal Path']),
+      el('h2', { id: 'path-h' }, ['2 · Signal Path']),
       demoBtn,
     ]),
     el('p', { class: 'lead' }, [

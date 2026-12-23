@@ -12,9 +12,9 @@ import { buildPathVisualizer } from './ui/path-visualizer';
 import { buildFlawPanel } from './ui/flaw-panel';
 import { buildBreakPanel } from './ui/break-panel';
 import { buildControls } from './ui/controls';
+import { buildExhibitStrip, trackExhibitStrip, STRIP_EXHIBITS } from './ui/exhibit-strip';
 import { buildComparisonPanel, buildLimitsPanel, buildAppendixPanel } from './ui/content';
 import { scenarioFromHash, type Scenario } from './break/scenarios';
-import { readingSectionMarkup } from './reading';
 
 const state: AppState = createState();
 const app = document.getElementById('app');
@@ -104,7 +104,7 @@ panels = [controls, machine, path, flaw, brk, comparison, limits, appendix];
 app.append(
   intro,
   challengeCallout,
-  scopeNote,
+  buildExhibitStrip(),
   controls.root,
   machine.root,
   path.root,
@@ -114,11 +114,8 @@ app.append(
   limits.root,
   appendix.root,
   challengeShell,
+  scopeNote,
 );
-
-const reading = document.getElementById('lecture-reading');
-if (!reading) throw new Error('#lecture-reading mount point not found');
-reading.innerHTML = readingSectionMarkup();
 
 let challengeMount: Promise<void> | undefined;
 function mountChallenge(): Promise<void> {
@@ -138,9 +135,9 @@ function mountChallenge(): Promise<void> {
   return challengeMount;
 }
 
-// The panel loads when the Challenge, or any block after it (Further reading, the verse), comes
-// near the screen: an observer only reports changes, so a reader who jumps past the Challenge
-// would otherwise never get it.
+// The panel loads when the Challenge, or any block after it (Further reading, Related demos,
+// the verse), comes near the screen: an observer only reports changes, so a reader who jumps
+// past the Challenge would otherwise never get it.
 const nearChallenge = new IntersectionObserver((entries) => {
   if (!entries.some((entry) => entry.isIntersecting)) return;
   nearChallenge.disconnect();
@@ -149,7 +146,12 @@ const nearChallenge = new IntersectionObserver((entries) => {
 nearChallenge.observe(challengeShell);
 for (let block = app.nextElementSibling; block; block = block.nextElementSibling) nearChallenge.observe(block);
 
-function routeChallengeHash(): void {
+function routeHash(): void {
+  // The Further reading section's address before the shared page layout.
+  if (location.hash === '#lecture-reading') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#further-reading`);
+    document.getElementById('further-reading')?.scrollIntoView({ block: 'start' });
+  }
   const legacy = location.hash === '#student-adversary' || location.hash === '#attack-challenge';
   if (legacy) history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
   if (legacy || location.hash === '#challenge' || location.hash.startsWith('#share=')) {
@@ -158,7 +160,7 @@ function routeChallengeHash(): void {
 }
 
 challengeCallout.querySelector('a')?.addEventListener('click', () => { void mountChallenge().catch(() => undefined); });
-window.addEventListener('hashchange', routeChallengeHash);
+window.addEventListener('hashchange', routeHash);
 
 // A scenario in the URL hash reproduces a shared state on load.
 const shared = scenarioFromHash(location.hash);
@@ -167,4 +169,11 @@ if (shared) {
 }
 refresh();
 brk.rerender?.();
-routeChallengeHash();
+routeHash();
+
+// The exhibits are drawn after the page loads, so a link straight to one of them, or to
+// Further reading below them, could not land on it by itself. #challenge has its own route.
+const linked = ['further-reading', ...STRIP_EXHIBITS.map(({ id }) => id)]
+  .find((id) => id !== 'challenge' && location.hash === `#${id}`);
+if (linked) document.getElementById(linked)?.scrollIntoView({ block: 'start' });
+trackExhibitStrip();
