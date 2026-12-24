@@ -93,6 +93,7 @@ hand — the bundled challenge is deliberately one of those cases.
   tries all 26 × 26 × 26 = 17,576 start positions against the crib and wins every game, in well
   under a second. The same search without the crib comparison returns the first start position it
   tries and wins only when that is the secret one (1/16,224).
+  This is a small, fixed case, not a break of every Enigma setting.
 - **The Python kit** (`python/`, also a download on the page): `oracle.py` holds the same game,
   `run_game.py` runs your program in a separate Python process with the page's rules, `starters/`
   and `solutions/` hold the page's starter and worked solution, and `tests/` checks the kit.

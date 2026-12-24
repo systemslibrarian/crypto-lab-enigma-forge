@@ -158,7 +158,7 @@ test('an illegal machine setting is rejected and rolled back', async ({ page }) 
 });
 
 // ---------------------------------------------------------------------------
-// 2 · THE FLAW
+// 3 · THE FLAW
 // ---------------------------------------------------------------------------
 
 test('the empty-diagonal verdict matches the mapping the page actually rendered', async ({ page }) => {
@@ -196,7 +196,7 @@ test('the empty-diagonal verdict matches the mapping the page actually rendered'
 });
 
 // ---------------------------------------------------------------------------
-// 3 · THE BREAK — crib placement
+// 4 · THE BREAK — crib placement
 // ---------------------------------------------------------------------------
 
 test('crib placement: every surviving offset is exactly the self-map-free one', async ({ page }) => {
@@ -269,7 +269,7 @@ test('crib placement failure paths: empty, over-long, and fully eliminated', asy
 });
 
 // ---------------------------------------------------------------------------
-// 3 · THE BREAK — menu
+// 4 · THE BREAK — menu
 // ---------------------------------------------------------------------------
 
 test('menu statistics are consistent with the menu edges the page drew', async ({ page }) => {
@@ -350,7 +350,7 @@ test('the menu coach grades a looped menu good and a loopless one bad', async ({
 });
 
 // ---------------------------------------------------------------------------
-// 3 · THE BREAK — the Bombe
+// 4 · THE BREAK — the Bombe
 // ---------------------------------------------------------------------------
 
 test('the search-space estimate is the arithmetic it claims', async ({ page }) => {
