@@ -1,6 +1,14 @@
 [
   {
     "label": "The Machine and Signal Path",
+    "citation": "Louis Kruh and Cipher A. Deavours, “The Commercial Enigma: Beginnings of Machine Cryptography,” Cryptologia, vol. 26, no. 1, 2002, pp. 1–16.",
+    "doi": "10.1080/0161-110291890731",
+    "catalogId": "CM1159",
+    "checkedUtc": "2026-12-24",
+    "note": "The Machine and Signal Path: A short history and description of the first four Enigma models, built for the commercial market, for where the machine began before the military Enigma I simulated here."
+  },
+  {
+    "label": "The Machine and Signal Path",
     "citation": "David H. Hamer, “ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor,” Cryptologia, vol. 21, no. 1, 1997, pp. 47–50.",
     "doi": "10.1080/0161-119791885779",
     "catalogId": "CM316",
@@ -35,11 +43,27 @@
     "note": "The Break: The Polish, British and U.S. chapters distinguish the bomba, the Turing–Welchman Bombe and the later U.S. Navy systems."
   },
   {
+    "label": "The Break",
+    "citation": "Donald W. Davies, “The Bombe a Remarkable Logic Machine,” Cryptologia, vol. 23, no. 2, 1999, pp. 108–138.",
+    "doi": "10.1080/0161-119991887793",
+    "catalogId": "CM1085",
+    "checkedUtc": "2026-12-24",
+    "note": "The Break: Describes in detail how the Turing–Welchman Bombe used reductio ad absurdum logic to cut the possible settings down to a few and why the diagonal board mattered: the deduction by contradiction that The Break models at teaching scale without the hardware."
+  },
+  {
     "label": "The Break, Challenge",
     "citation": "Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421.",
     "doi": "10.1080/01611194.2016.1238423",
     "catalogId": "CM312",
     "checkedUtc": "2026-12-13",
     "note": "The Break: The search conditions and short-message limits show why a bounded recovery needs declared machine settings and enough ciphertext or known plaintext. Challenge: It improves a computer attack on real Enigma messages that has no crib (ciphertext only) and searches plugboard settings by hill climbing. In this game only the start position is unknown, and you have a crib."
+  },
+  {
+    "label": "Comparison, limits and appendix",
+    "citation": "A. Ray Miller, “The Cryptographic Mathematics of Enigma,” Cryptologia, vol. 19, no. 1, 1995, pp. 65–80.",
+    "doi": "10.1080/0161-119591883773",
+    "catalogId": "CM1071",
+    "checkedUtc": "2026-12-24",
+    "note": "Comparison, limits and appendix: Derives the exact number of Enigma key settings and what each machine component adds to it, the kind of count summarised in the comparison panel, and traces German confidence in the machine partly to that large keyspace."
   }
 ]

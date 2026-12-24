@@ -1,107 +1,107 @@
 {
-  "recordedAt": "2026-12-23T23:44:56.436Z",
+  "recordedAt": "2026-12-24T01:06:03.218Z",
   "baselinePassed": true,
-  "baselineArtifactSha256": "907ce70f2438d30b2d5f1ac652b8e031f369b9e4cacf420914c3f87b9368aca3",
+  "baselineArtifactSha256": "24d8b11d5e0a47f97d32e47fbad43ddc442c389e1d878954079e073c0405531a",
   "sourceSha256": "68227cc7bbc14b76f437cc271d417d34e6ed1c42a8df9e5debda298424f74b46",
   "mutations": [
     {
       "name": "oracle confirmation omitted from win",
       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
-      "mutantArtifactSha256": "6510abf422e277b0ed917119dacfe8487cc20018a1a1e8f3cad976ba8c34d060",
+      "mutantArtifactSha256": "dd9542ddd079ab4b46ddd1980a02b438ad8c44496e553e60cc23b8d87e8b526f",
       "killed": true
     },
     {
       "name": "full-cipher verification condition inverted",
       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
-      "mutantArtifactSha256": "fbcc0bb3ec6435610df196d5266c962ec4ba0b0e4e52eda130f86173eb5825b3",
+      "mutantArtifactSha256": "02ce2aaac16d07cbe7410b80e4c01af22a41962502705369d1541947931bc0da",
       "killed": true
     },
     {
       "name": "wrong candidate marked exact",
       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
-      "mutantArtifactSha256": "cb2eb631ddc9a80e4329ca54809c4960558293c560ffe78736a274bfd3ea59fd",
+      "mutantArtifactSha256": "18a2226c3f3a53d2710095a6b20557d33435cfb275a1c919a195a2f2375ce0cd",
       "killed": true
     },
     {
       "name": "unconfirmed candidate marked confirmed",
       "owner": "wins only for the exact positions confirmed by the authoritative oracle",
-      "mutantArtifactSha256": "af35cd89239b8afac0184bdfd5b7a86964abaf5739adb5130623759c5129be18",
+      "mutantArtifactSha256": "8d6e15fd2510f29d9b71ea1e1c695b01c2a011a774aa51a8018ccf23cbab371f",
       "killed": true
     },
     {
       "name": "right rotor ignored by exact comparison",
       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
-      "mutantArtifactSha256": "aead754611fa3131ed611429d64e79e2afd372ef10f42ba5e0c98d1005355b5a",
+      "mutantArtifactSha256": "6a4348a5112d25ea000fc94a42655f2f97f6ded2683382846d2c5b61899df829",
       "killed": true
     },
     {
       "name": "second decrypt query allowed",
       "owner": "enforces one decrypt call and ends the game on an over-budget query",
-      "mutantArtifactSha256": "a0920bd33157c818af04f5f50e33fd35e6f3dc5cf2b99211275ad9bd60cd9c2d",
+      "mutantArtifactSha256": "546a6c397c963738e428fbb7449ba5f87fb9e256dffea4b7480ed3c22b4fecf1",
       "killed": true
     },
     {
       "name": "four-byte result accepted",
       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
-      "mutantArtifactSha256": "a7a8a2aff07c17e47821aa88a605e25ef6e27af01a3d434fb2b247076d1611ef",
+      "mutantArtifactSha256": "4495e584e613cbe536d7843000eb0c6f440d32832b9065a2abefcffea5b4d697",
       "killed": true
     },
     {
       "name": "position byte twenty-six accepted",
       "owner": "rejects wrong positions, malformed returns and invalid bytes with their actual cause",
-      "mutantArtifactSha256": "69bcffb38fbca55c7f34bc0b7b8a23a45e8f4216b3558db457275721c0cebd09",
+      "mutantArtifactSha256": "266bfcf819cc887c1c467fca05ca3807fe619d7fe6a86a6c8f075517d7134b7b",
       "killed": true
     },
     {
       "name": "two-byte platform position accepted",
       "owner": "rejects invalid platform samples before exposing an oracle",
-      "mutantArtifactSha256": "198c7a5a69aea327e33872a2c840490868560661b31d25817c3d325afa6dccdb",
+      "mutantArtifactSha256": "3cb2ce64702acaf3241124de656717c637c8945971c55f7147d99d63a4c4912e",
       "killed": true
     },
     {
       "name": "Python list accepted as positions",
       "owner": "refuses a Python list as positions, in the oracle call and in the answer, as the kit does",
-      "mutantArtifactSha256": "8d20333acab0766c2483c1e98a4af8a4f1d3175e92e73e50b05274e9d1ffb792",
+      "mutantArtifactSha256": "8a75ed1b5f96e119104f7cae06b70651f3cd291d6e3365838a9a2bc65f7a808d",
       "killed": true
     },
     {
       "name": "third info call allowed",
       "owner": "allows two info calls and ends the game on the third",
-      "mutantArtifactSha256": "e6d91f73442faeb44bdf7da4f060afaec3954e04e68e01fbe563de466ae694ee",
+      "mutantArtifactSha256": "85417b86f1743cc104163fa36ecebe6148dc754c5997b8d73428966da6d346af",
       "killed": true
     },
     {
       "name": "info discloses the secret positions",
       "owner": "discloses only the public settings, ciphertext and crib in info()",
-      "mutantArtifactSha256": "173ce10be6e0215cc38d4e9ee6a8be781dfcaf67dd64741487390249bda0da77",
+      "mutantArtifactSha256": "cc168e6a7d95ead3e3a92436df1b141915719f1ecad96bcbdc6772c3220d80d4",
       "killed": true
     },
     {
       "name": "middle start E can be drawn",
       "owner": "pins the bounded position space, crib width and one-query budget",
-      "mutantArtifactSha256": "78e2da4d2e753be3c94974531075cd739f14436181a0abbe48f09205567f6380",
+      "mutantArtifactSha256": "7d76c0fa00ca334537d71cda0e3411e19b5083f27ca751aa5c4f7ae2d3387a39",
       "killed": true
     },
     {
       "name": "secret draw is not random",
       "owner": "draws a fresh secret start position and message for every game",
-      "mutantArtifactSha256": "4e9b0d9f391032b0b7e9b455e052aa2c7c1705b64fe0d66ecb75f19454d5669d",
+      "mutantArtifactSha256": "1535b0b05c924a7505afc2c1bdf2899732d18c1759e7d58d57947933a978a51a",
       "killed": true
     },
     {
       "name": "one message for every game",
       "owner": "draws a fresh secret start position and message for every game",
-      "mutantArtifactSha256": "9ca14ebd24391379da064396b2c8ab7ca9e79e2ce610769a3d69ab9a806e62ed",
+      "mutantArtifactSha256": "2f59a1f7e2a4732a3dde6007b9c335975a367bb0d7f6ec5a03012ef6a13f0dce",
       "killed": true
     },
     {
       "name": "wrong answer told it is exact",
       "owner": "explains each result in its own words",
-      "mutantArtifactSha256": "b68e13ba0983a3f962d5ff3ede395e8a9cbbc0d5411bb430df9489e7a730f6a1",
+      "mutantArtifactSha256": "f6f962eeb3db0ad2ad275ace348ae83f27194c5b9c4453674931d0f1b9573c99",
       "killed": true
     }
   ],
   "restored": true,
-  "restoredArtifactSha256": "907ce70f2438d30b2d5f1ac652b8e031f369b9e4cacf420914c3f87b9368aca3",
+  "restoredArtifactSha256": "24d8b11d5e0a47f97d32e47fbad43ddc442c389e1d878954079e073c0405531a",
   "allKilled": true
 }

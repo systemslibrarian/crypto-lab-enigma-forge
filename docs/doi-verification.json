@@ -1,7 +1,21 @@
 {
-  "checkedUtc": "2026-12-13",
-  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The one entry without a DOI (Wilcox, National Security Agency monograph, catalog CM387) links to its official NSA record, which was checked on the same day.",
+  "checkedUtc": "2026-12-24",
+  "scope": "One record for every DOI in src/reading.json, written from facts already in this repository: the citations, catalog ids and check date that src/reading.ts held, with its note that the DOI metadata was verified with Crossref on 13 December 2026. No new metadata lookup was made when this file was written. The one entry without a DOI (Wilcox, National Security Agency monograph, catalog CM387) links to its official NSA record, which was checked on the same day. The three records checked on 24 December 2026 were verified against OpenAlex, the source each record’s metadataSource names.",
   "records": [
+    {
+      "doi": "10.1080/0161-110291890731",
+      "title": "THE COMMERCIAL ENIGMA: BEGINNINGS OF MACHINE CRYPTOGRAPHY",
+      "authors": [
+        "Louis Kruh",
+        "Cipher A. Deavours"
+      ],
+      "year": 2002,
+      "venue": "Cryptologia, vol. 26, no. 1, pp. 1–16",
+      "catalogId": "CM1159",
+      "citation": "Louis Kruh and Cipher A. Deavours, “The Commercial Enigma: Beginnings of Machine Cryptography,” Cryptologia, vol. 26, no. 1, 2002, pp. 1–16.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-110291890731"
+    },
     {
       "doi": "10.1080/0161-119791885779",
       "title": "ENIGMA: Actions Involved in the ‘Double Stepping’ of the Middle Rotor",
@@ -51,6 +65,19 @@
       "checkedUtc": "2026-12-13"
     },
     {
+      "doi": "10.1080/0161-119991887793",
+      "title": "THE BOMBE A REMARKABLE LOGIC MACHINE",
+      "authors": [
+        "Donald Watts Davies"
+      ],
+      "year": 1999,
+      "venue": "Cryptologia, vol. 23, no. 2, pp. 108–138",
+      "catalogId": "CM1085",
+      "citation": "Donald W. Davies, “The Bombe a Remarkable Logic Machine,” Cryptologia, vol. 23, no. 2, 1999, pp. 108–138.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119991887793"
+    },
+    {
       "doi": "10.1080/01611194.2016.1238423",
       "title": "Modern breaking of Enigma ciphertexts",
       "authors": [
@@ -66,6 +93,19 @@
       "citation": "Olaf Ostwald and Frode Weierud, “Modern breaking of Enigma ciphertexts,” Cryptologia, vol. 41, no. 5, 2017, pp. 395–421.",
       "metadataSource": "Crossref",
       "checkedUtc": "2026-12-13"
+    },
+    {
+      "doi": "10.1080/0161-119591883773",
+      "title": "THE CRYPTOGRAPHIC MATHEMATICS OF ENIGMA",
+      "authors": [
+        "A. Ray Miller"
+      ],
+      "year": 1995,
+      "venue": "Cryptologia, vol. 19, no. 1, pp. 65–80",
+      "catalogId": "CM1071",
+      "citation": "A. Ray Miller, “The Cryptographic Mathematics of Enigma,” Cryptologia, vol. 19, no. 1, 1995, pp. 65–80.",
+      "checkedUtc": "2026-12-24",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1080/0161-119591883773"
     }
   ]
 }
